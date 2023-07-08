@@ -1,0 +1,32 @@
+import axios from "axios"
+const baseURL = 'http://localhost:3000'
+const authToken = sessionStorage.getItem('token') || localStorage.getItem("token")
+
+let headers = {
+    "Content-Type" : "application/json"
+
+}
+
+if(authToken){
+    headers ["Authorization"] = `Bearer ${authToken}`
+}
+
+export const apiClient = axios.create({
+    baseURL: `${baseURL}`,
+    headers : {...headers}
+})
+
+export const register = async(data)=>{
+    const response = await apiClient.post('/register',data)
+    return response
+}
+
+export const login = async(data)=>{
+    const response = await apiClient.post('/login',data)
+    return response
+}
+
+export const roll = async(data)=>{
+    const response = await apiClient.post('/roll',data)
+    return response
+}
