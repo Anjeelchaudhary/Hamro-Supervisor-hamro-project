@@ -23,5 +23,5 @@ export default {
       'to-up':'to-up 1.2s ease-in-out',
     }
   },
-  plugins: [],
+  plugins: [ require('tailwind-scrollbar'),],
 }

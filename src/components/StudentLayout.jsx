@@ -8,22 +8,22 @@ import useAuth from '../hooks/useAuth'
 
 const StudentLayout = () => {
 
-  const {setUser,setIsAuthenticated,setAccessToken,user} =   useAuth()
+  const { setUser, setIsAuthenticated, setAccessToken, user } = useAuth()
   const navigate = useNavigate()
-  const handleLogOut = async () =>{
-    console.log("clear")
+  const handleLogOut = async () => {
+    // console.log("clear")
     sessionStorage.removeItem('token')
     localStorage.removeItem('token')
     sessionStorage.clear()
     localStorage.clear()
     setUser({
-      username : '',
-      email : '',
-      role : '',
-      id : ''
-  
+      username: '',
+      email: '',
+      role: '',
+      id: ''
+
     })
-   console.log('user',user)
+    console.log('user', user)
     setIsAuthenticated(false)
     setAccessToken(null)
     navigate(PageRoutes.LOGIN)
@@ -31,17 +31,22 @@ const StudentLayout = () => {
   }
 
   return <>
-  <section className=' w-auto overflow-hidden pb-[75px] h-[99vh]'>
-    <div className='flex'>
-      <StudentNav onClick={handleLogOut}/>
-      <Studentprofile/>
-    </div>
-  <div>
-    {/* <StudentDash/> */}
-    <Outlet/>
-  </div>
-  </section>
-  
+    <section className=' w-auto overflow-hidden pb-[75px] h-[99vh] bg-white'>
+
+      <div className='flex'>
+        <div>
+          <StudentNav onClick={handleLogOut} />
+        </div>
+        <div className='w-full'>
+          <Studentprofile />
+          <div className=''>
+            {/* <StudentDash/> */}
+            <Outlet />
+          </div>
+        </div>
+      </div>
+    </section>
+
   </>
 }
 

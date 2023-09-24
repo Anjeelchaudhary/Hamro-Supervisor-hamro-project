@@ -13,8 +13,8 @@ const Invite = () => {
     const status = queryParams.get('status');
     const team = queryParams.get('team')
     const user =   queryParams.get('user')
-   const [isLoading,setIsLoading] = useState(true)
-   const navigate = useNavigate()
+    const [isLoading,setIsLoading] = useState(true)
+    const navigate = useNavigate()
     useEffect(() => {
 
         async function responseInvite() {

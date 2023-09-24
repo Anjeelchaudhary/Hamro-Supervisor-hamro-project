@@ -5,7 +5,7 @@ const Member = ({profile,name,role}) => {
     <div className='flex pt-[15px] justify-between'>
         <div className='flex'>
 
-            <div className='bg-[#222] h-[30px] w-[30px] rounded-[50%] overflow-hidden'>
+            <div className='h-[30px] w-[30px] rounded-[50%] overflow-hidden'>
             <img src={profile ? profile : 'users.png'} className='object-cover h-[40px] w-[40px]  '/>
           </div>
            <div className='pl-4'>

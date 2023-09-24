@@ -32,7 +32,7 @@ const Register = () => {
     const res = await apiClient
       .post("/user/register", useRegister)
       .then((res) => {
-        console.log(res);
+        // console.log(res);
         if (res.data) {
           const { message, token, user } = res.data;
           sessionStorage.setItem("token", token);
@@ -194,6 +194,7 @@ const Register = () => {
                   placeholder="password"
                   className="text-white"
                 />
+
                 <div className="mb-[15px]">
                   <div className="h-[15px] px-5 text-[14px] font-semibold text-white mb-[5px]">
                     select your role
@@ -212,13 +213,24 @@ const Register = () => {
                       setIsSelected(e.target.value);
                     }}
                   >
-                    <Option label="admin" name="admin" value="Admin" />
+                    <Option 
+                      label="admin" 
+                      name="admin" 
+                      value="Admin" 
+                      />
+
                     <Option
                       label="supervisor"
                       name="supervisor"
                       value="Supervisor"
                     />
-                    <Option label="student" name="student" value="Student" />
+
+                    <Option 
+                      label="student" 
+                      name="student" 
+                      value="Student" 
+                      />
+
                   </select>
                 </div>
               </div>

@@ -10,9 +10,9 @@ const AuthProvider = ({ children }) => {
     const [team,setTeam] = useState()
     const [project,setProject] = useState({name: '', description: '', id: ''})
     const [members,setMembers] = useState([])
-    console.log(accessToken,isAuthenticated)
-    console.log('user',user)
-    console.log('useeffect ran===')
+    // console.log(accessToken,isAuthenticated)
+    // console.log('user',user)
+    // console.log('useeffect ran===')
 
 
     const value = {

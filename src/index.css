@@ -5,8 +5,5 @@
 :root{
     --primary-blue: #00d8ff;
     --primary-purple: #6a00ff;
-  }
-
-  body {
-    background-color: #222;
+    --primary-slate: #708090;
   }

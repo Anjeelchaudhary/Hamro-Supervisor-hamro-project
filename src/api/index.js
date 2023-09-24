@@ -4,7 +4,6 @@ const authToken = sessionStorage.getItem('token') || localStorage.getItem("token
 
 let headers = {
     "Content-Type" : "application/json"
-
 }
 
 if(authToken){
