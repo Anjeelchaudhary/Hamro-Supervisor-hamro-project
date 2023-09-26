@@ -9,7 +9,7 @@ import { toast } from 'react-hot-toast'
 import useAuth from '../../hooks/useAuth'
 
 const Login = () => {
-   const { user, setUser, setAccessToken, setIsAuthenticated } = useAuth();
+   const { user, setUser, setAccessToken, setIsAuthenticated,signin } = useAuth();
    const navigate = useNavigate()
    const [isSubmit, setIsSubmit] = useState(false)
    const currentPath = window.location.pathname
@@ -42,15 +42,6 @@ const Login = () => {
       }
    }
 
-
-   // useEffect(()=> {
-   //    if(isSubmit &&  Object.keys(errors).length == 0) {
-   //       userLogin()
-   //    }else {
-   //       setIsSubmit(false)
-   //    }
-   // },[errors])
-
    const submitHandle = async (e) => {
       e.preventDefault()
       setErrors(validate(userInput))
@@ -67,22 +58,19 @@ const Login = () => {
          try {
             console.log('login data', data)
             const res = await apiClient.post('/user/login', data)
-            console.log(res)
-
             const { message, token, user } = res.data
-            localStorage.setItem("token", token)
-            setAccessToken(token)
-            setUser(user)
-            console.log('setting user', user)
-            setIsAuthenticated(true)
             toast.success(message)
-            if (user.role == "Admin") {
-               navigate(PageRoutes.ADMIN);
-            } else if (user.role == "Supervisor") {
-               navigate(PageRoutes.SUPERVISOR);
-            } else {
-               navigate(PageRoutes.HOME);
-            }
+            signin(token, user, () => {
+
+               if (user.roles == "Admin") {
+                  navigate(PageRoutes.ADMIN);
+               } else if (user.roles == "Supervisor") {
+                  navigate(PageRoutes.SUPERVISOR);
+               } else {
+                  navigate(PageRoutes.HOME);
+               }
+            })
+
 
          } catch (error) {
             console.log(error)

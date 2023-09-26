@@ -14,18 +14,19 @@ const AddTime = ({ value, className, item, setSchedule, schedule, placeholder, .
   })
 
 
-  useEffect(() => {
-    apiClient.post("/schedule/ceate", isItems)
+  const postSchedule = async () => {
+
+    await apiClient.post("/schedule/create", isItems)
       .then((data) => {
         console.log(data)
       }).catch((error) => {
-        return error
+        console.log('error', error)
       })
-  }, [isItems])
+  }
 
   const handleSet = (e) => {
+    postSchedule()
     setIsSet(prev => !prev)
-
   }
 
   const handleEdit = () => {
@@ -51,33 +52,59 @@ const AddTime = ({ value, className, item, setSchedule, schedule, placeholder, .
         return error
       })
   }
+
+
+  console.log('===checking date', item.date)
+  console.log('===checking from', isItems.time.from)
   return <>
 
     <div className='flex justify-between items-center pr-[10px]'>
-      <input disabled={isSet} name='fullDate'  {...props} value={item.date} className={`${className} text-black w-[130px] py-1 pl-[11px] rounded-[10px]`} />
+      <input
+        disabled={isSet}
+        name='fullDate'  {...props}
+        value={item.date}
+        className={`${className} text-black w-[130px] py-1 pl-[11px] rounded-[10px]`}
+        onChange={() => changeHandle()} />
       <div>
+
         <label className='text-white'>from</label>
-        <input disabled={isSet} type='time' name='input' onChange={(e) => setIsItems(prev => {
-          return {
-            ...prev,
-            from: e.target.value
-          }
-        })} value={isItems.from} className='rounded-[5px] ml-3 py-[3px] ' />
+
+        <input
+          disabled={isSet}
+          type='time'
+          name='input'
+          onChange={(e) => setIsItems(prev => {
+            return {
+              ...prev,
+              time: {
+                from: e.target.value
+              }
+
+            }
+          })}
+          value={isItems.time.from}
+          className='rounded-[5px] ml-3 py-[3px] ' />
       </div>
+
       <div>
         <label className='text-white'>to</label>
-        <input disabled={isSet} onChange={(e) => setIsItems(prev => {
-          return {
-            ...prev,
-            to: e.target.value
-          }
-        })} value={isItems.to} type='time' name='input' className='rounded-[5px] ml-3 py-[3px] ' />
+        <input
+          disabled={isSet}
+          onChange={(e) => setIsItems(prev => {
+            return {
+              ...prev,
+              time: {
+                to: e.target.value
+              }
+            }
+          })} value={isItems.time.to} type='time' name='input' className='rounded-[5px] ml-3 py-[3px] ' />
       </div>
+
       <div className='flex'>
         {
-          isSet ? <button onClick={handleSet} className='bg-blue-500 px-3 py-1 rounded-[10px]'>Edit</button>
+          isSet ? <button onClick={handleEdit} className='bg-blue-500 px-3 py-1 rounded-[10px]'>Edit</button>
             :
-            <button onClick={handleEdit} className='bg-blue-500 px-3 py-1 rounded-[10px]'>Set</button>
+            <button onClick={handleSet} className='bg-blue-500 px-3 py-1 rounded-[10px]'>Set</button>
         }
 
         <button onClick={handleDelete} className='bg-blue-500 px-2 py-1 ml-4 rounded-[10px]'>Delete</button>
