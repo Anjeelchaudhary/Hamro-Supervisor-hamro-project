@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router-dom"
+import { NavLink, Link, Outlet } from "react-router-dom"
 import Navbar from "./Navbar"
 import { PageRoutes } from "../enum/routes.enum"
 import { AiFillHome, AiFillSetting } from 'react-icons/ai'
@@ -11,47 +11,58 @@ const StudentNav = ({ onClick, ...props }) => {
     return <>
 
         <div className='flex flex-col overflow-hidden bg-slate-800 py-14 px-5'>
-            <div className=' h-[110px] w-[110px] ml-5 rounded-[50%] overflow-hidden'>
-                <img src='hamro.png' className='object-cover' />
-            </div>
+            <NavLink>
+                <div className=' h-[110px] w-[110px] ml-5 rounded-[50%] overflow-hidden'>
+                    <img src='hamro.png' className='object-cover' />
+                </div>
+            </NavLink>
             <div className='text-white p-5 pb-[10px]'>
                 <ul className="flex flex-col">
-                    <Link to={PageRoutes.STUDENT_HOME} className="items-center">
-                        <div className=" group flex text-center text-white cursor-pointer w-full space-x-2 hover:text-blue-600">
-                            <AiFillHome size={20} className="mt-7 group-hover:text-blue-600" />
+                    <NavLink to={PageRoutes.STUDENT_HOME}
+                        className={({ isActive }) =>
+                            `${isActive ? "" : "text-white"} flex items-center space-x-2 hover:text-blue-600`}>
+                        <div className=" flex text-center cursor-pointer w-full space-x-2">
+                            <GoProject size={20} className="mt-7" />
                             <Navbar label='Home' />
                         </div>
-                    </Link>
-                    <Link to={PageRoutes.STUDENT_PROJECT} className="flex items-center space-x-2">
-                        <div className="group flex text-center text-white cursor-pointer w-full space-x-2 hover:text-blue-600">
-                            <GoProject size={20} className="mt-7 text-white group-hover:text-blue-600" />
+                    </NavLink>
+
+                    <NavLink to={PageRoutes.STUDENT_PROJECT}
+                        className={({ isActive }) =>
+                            `${isActive ? "text-blue-600" : "text-white"} flex items-center space-x-2 hover:text-blue-600`}>
+                        <div className=" flex text-center cursor-pointer w-full space-x-2">
+                            <GoProject size={20} className="mt-7" />
                             <Navbar label='Project' />
                         </div>
-                    </Link>
+                    </NavLink>
 
-                    <Link to={PageRoutes.STUDENT_NOTIFICATION} className="flex items-center space-x-1">
-                        <div className="group flex text-center text-white cursor-pointer w-full space-x-2 hover:text-blue-600">
-                            <MdOutlineNotificationsNone size={25} className="mt-7 text-white group-hover:text-blue-600" />
+                    <NavLink to={PageRoutes.STUDENT_NOTIFICATION} className={({ isActive }) =>
+                        `${isActive ? "text-blue-600" : "text-white"} flex items-center space-x-2 hover:text-blue-600`}>
+                        <div className=" flex text-center cursor-pointer w-full space-x-2">
+                            <MdOutlineNotificationsNone size={25} className="mt-7" />
                             <Navbar label='Notification' />
                         </div>
-                    </Link>
-                    <Link to={PageRoutes.STUDENT_SETTING} className="flex items-center space-x-2">
-                        <div className="group flex text-center text-white cursor-pointer w-full space-x-2 hover:text-blue-600">
-                            <AiFillSetting size={25} className="mt-7 text-white group-hover:text-blue-600" />
+                    </NavLink>
+                    <NavLink to={PageRoutes.STUDENT_SETTING} className={({ isActive }) =>
+                        `${isActive ? "text-blue-600" : "text-white"} flex items-center space-x-2 hover:text-blue-600`}>
+                        <div className=" flex text-center cursor-pointer w-full space-x-2">
+                            <AiFillSetting size={25} className="mt-7" />
                             <Navbar label='Setting' />
                         </div>
-                    </Link>
+                    </NavLink>
 
-                    <Link to={PageRoutes.STUDENT_FREETIME} className="flex items-center space-x-2">
-                        <div className="group flex text-center text-white cursor-pointer w-full space-x-2 hover:text-blue-600">
-                            <WiTime4 size={25} className="mt-7 text-white group-hover:text-blue-600" />
+                    <NavLink to={PageRoutes.STUDENT_FREETIME} className={({ isActive }) =>
+                        `${isActive ? "text-blue-600" : "text-white"} flex items-center space-x-2 hover:text-blue-600`}>
+                        <div className=" flex text-center cursor-pointer w-full space-x-2">
+                            <WiTime4 size={25} className="mt-7" />
                             <Navbar label='FreeTime' />
                         </div>
-                    </Link>
+                    </NavLink>
 
-                    {/* <Link  className='text-[16px] mt-[100px]'> */}
+
+                    {/* <NavLink  className='text-[16px] mt-[100px]'> */}
                     <div {...props} className=' mt-9 text-blue-500 cursor-pointer pl-6 font-bold' onClick={onClick}>Logout</div>
-                    {/* </Link> */}
+                    {/* </NavLink> */}
                 </ul>
             </div>
             {/* <Outlet/> */}

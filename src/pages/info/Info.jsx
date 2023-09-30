@@ -111,7 +111,7 @@ const Info = () => {
     setErrors(validate(info))
     setIsSubmit(true)
 
-    console.log(team, project)
+    // console.log(team, project)
     registerProject();
     registerTeam();
 

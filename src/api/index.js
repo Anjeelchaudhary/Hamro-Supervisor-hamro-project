@@ -29,3 +29,8 @@ export const roll = async(data)=>{
     const response = await apiClient.post('/roll',data)
     return response
 }
+
+export const get_freetime = async()=>{
+    const response = await apiClient.get('/schedule/getSchedule')
+    return response
+}

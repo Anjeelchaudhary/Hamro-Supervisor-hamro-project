@@ -18,7 +18,7 @@ const Register = () => {
     name: "",
     email: "",
     password: "",
-    role: "admin",
+    roles: "",
   });
   const [errors, setErrors] = useState({});
 
@@ -32,7 +32,7 @@ const Register = () => {
     const res = await apiClient
       .post("/user/register", useRegister)
       .then((res) => {
-        // console.log(res);
+        console.log(res);
         if (res.data) {
           const { message, token, user } = res.data;
           sessionStorage.setItem("token", token);
@@ -63,7 +63,7 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(useRegister);
+    // console.log(useRegister);
     setErrors(validate(useRegister));
     setIsSubmit(true);
 
@@ -82,9 +82,9 @@ const Register = () => {
         setUser(user);
         setIsAuthenticated(true);
         toast.success(message);
-        if (useRegister.role == "Admin") {
+        if (useRegister.roles == "Admin") {
           navigate(PageRoutes.ADMIN);
-        } else if (useRegister.role == "Supervisor") {
+        } else if (useRegister.roles == "Supervisor") {
           navigate(PageRoutes.SUPERVISOR);
         } else {
           navigate(PageRoutes.HOME);

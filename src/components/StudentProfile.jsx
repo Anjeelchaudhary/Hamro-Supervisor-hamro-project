@@ -11,7 +11,7 @@ const StudentProfile = () => {
   async function getTeam() {
     try {
       const res = await apiClient.get('/user/getTeam')
-      // console.log(res.data)
+      console.log(res.data)
       setTeam(res.data.team)
       setProject(res.data.project[0])
 
@@ -23,7 +23,7 @@ const StudentProfile = () => {
   useEffect(() => {
     getTeam()
 
-    console.log('gettin team')
+    // console.log('gettin team')
   }, [])
   return <>
 

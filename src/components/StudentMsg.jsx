@@ -1,0 +1,47 @@
+import React from 'react'
+import { AiOutlineSend } from 'react-icons/ai'
+
+const StudentMsg = ({ userInfo }) => {
+    return (
+        <div>
+            <div className='overflow-scroll scrollbar-none text-white rounded-2xl border-zinc-400 border shadow-xl'>
+                <div className='flex space-x-14 shadow-md py-2'>
+                    <div className="flex items-center pl-2 space-x-5">
+                        <div className=' h-[30px] w-[30px] rounded-[50%]'>
+                            <img src={userInfo.profile} className='object-cover h-[40px] w-[40px]  ' />
+                        </div>
+
+                        <div className="flex flex-col justify-center items-center text-green-800">
+                            {/* userinfo.name */}
+                            <h2 className='text-center '>team name</h2>
+                            {/* userinfo.email */}
+                            <p className='text-[13px]'>email</p>
+                        </div>
+                    </div>
+                    <div className=' flex items-center'>
+                        <div className='flex items-center justify-center h-[28px] w-[30px] rounded-[50%] overflow-hidden text-gray-600 m-[10px] hover:cursor-pointer'>
+                            <img src='audio.png' className='object-cover h-[20px] w-[20px]  ' />
+                        </div>
+                        <div className='flex items-center justify-center h-[28px] w-[30px] rounded-[50%] overflow-hidden text-gray-600 m-[10px] hover:cursor-pointer'>
+                            <img src='video.png' className='object-cover h-[20px] w-[20px]  ' />
+                        </div>
+                        <div className='flex items-center justify-center h-[28px] w-[30px] rounded-[50%] overflow-hidden text-gray-600 m-[10px] hover:cursor-pointer'>
+                            <img src='dots.png' className='object-cover h-[20px] w-[20px]  ' />
+                        </div>
+                    </div>
+                </div>
+                <div className="h-[385px] text-black">
+                    message
+                </div>
+                <form>
+                    <div className="flex w-full bg-zinc-300 items-center">
+                        <input type="text" placeholder="text" className="bg-zinc-300 w-full py-2 rounded-[2%] focus:outline-none text-black px-3" />
+                        <AiOutlineSend size={30} className="text-blue-600 cursor-pointer" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    )
+}
+
+export default StudentMsg

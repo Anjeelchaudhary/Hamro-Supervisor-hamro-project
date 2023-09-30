@@ -52,10 +52,9 @@ const AddTime = ({ value, className, item, setSchedule, schedule, placeholder, .
         return error
       })
   }
+  // console.log('===checking date', item.date)
+  // console.log('===checking from', isItems.time.from)
 
-
-  console.log('===checking date', item.date)
-  console.log('===checking from', isItems.time.from)
   return <>
 
     <div className='flex justify-between items-center pr-[10px]'>

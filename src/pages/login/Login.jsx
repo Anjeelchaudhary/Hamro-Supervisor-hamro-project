@@ -56,7 +56,7 @@ const Login = () => {
             email: userInput.username
          }
          try {
-            console.log('login data', data)
+            // console.log('login data', data)
             const res = await apiClient.post('/user/login', data)
             const { message, token, user } = res.data
             toast.success(message)
@@ -67,7 +67,7 @@ const Login = () => {
                } else if (user.roles == "Supervisor") {
                   navigate(PageRoutes.SUPERVISOR);
                } else {
-                  navigate(PageRoutes.HOME);
+                  navigate(PageRoutes.STUDENT_HOME);
                }
             })
 
