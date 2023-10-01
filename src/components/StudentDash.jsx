@@ -11,6 +11,7 @@ const StudentDash = ({ onChange, ...props }) => {
   const [userInfo, setUserInfo] = useState({
     name: '', profile: '', email: ''
   })
+  const [hideMsgDiv, setHideMsgDiv] = useState(false)
 
   useEffect(() => {
     isAuthenticated && setUserInfo(user)
@@ -23,7 +24,7 @@ const StudentDash = ({ onChange, ...props }) => {
 
   return <>
 
-    <div className="flex h-screen p-3 space-x-2">
+    <div className={`${hideMsgDiv ? "hidden" : "visible"} flex h-screen p-3 space-x-2`}>
       <StudentMsg userInfo={userInfo}/>
       <div>
         <div className='rounded-xl border-zinc-400 border shadow-xl p-[45px] text-blue-700'>

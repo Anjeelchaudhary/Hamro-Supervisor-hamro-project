@@ -7,6 +7,7 @@ import { PageRoutes } from "../../enum/routes.enum";
 import { apiClient, register } from "../../api";
 import { toast } from "react-hot-toast";
 import useAuth from "../../hooks/useAuth";
+import { useMutation } from "@tanstack/react-query";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -53,6 +54,30 @@ const Register = () => {
     return res;
   };
 
+  const {isLoading, mutate} = useMutation(['register'], register, {
+    onSuccess : response =>{
+      const { message, token, user } = res.data;
+      // sessionStorage.setItem("token",token)
+      localStorage.setItem("token", token);
+      setAccessToken(token);
+      setUser(user);
+      setIsAuthenticated(true);
+      toast.success(message);
+      if (useRegister.roles == "Admin") {
+        navigate(PageRoutes.ADMIN);
+      } else if (useRegister.roles == "Supervisor") {
+        navigate(PageRoutes.SUPERVISOR);
+      } else {
+        navigate(PageRoutes.HOME);
+      }
+    },
+    onError : error =>{
+      console.log(error);
+      // error?.response?.data?.message  ? toast.error(message) :
+      toast.error("Register failed");
+    }
+  })
+
   //  useEffect(()=> {
   //     if(isSubmit &&  Object.keys(errors).length == 0) {
   //        userRegister()
@@ -70,31 +95,8 @@ const Register = () => {
     if (Object.keys(errors).length == 0) {
       // userRegister()
       console.log("register user");
-
-      try {
-        const res = await apiClient.post("/user/register", useRegister);
-        console.log(res);
-
-        const { message, token, user } = res.data;
-        // sessionStorage.setItem("token",token)
-        localStorage.setItem("token", token);
-        setAccessToken(token);
-        setUser(user);
-        setIsAuthenticated(true);
-        toast.success(message);
-        if (useRegister.roles == "Admin") {
-          navigate(PageRoutes.ADMIN);
-        } else if (useRegister.roles == "Supervisor") {
-          navigate(PageRoutes.SUPERVISOR);
-        } else {
-          navigate(PageRoutes.HOME);
-        }
-      } catch (error) {
-        console.log(error);
-        // error?.response?.data?.message  ? toast.error(message) :
-        toast.error("Register failed");
-      }
     }
+    mutate(useRegister)
   };
 
   const validate = (values) => {
@@ -239,6 +241,7 @@ const Register = () => {
               <Button
                 label="Register"
                 type="submit"
+                isLoading={isLoading}
                 className="bg-green-400 px-[114px] ml-1"
               />
             </div>

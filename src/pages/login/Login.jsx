@@ -7,9 +7,10 @@ import { PageRoutes } from '../../enum/routes.enum'
 import { apiClient, login } from '../../api'
 import { toast } from 'react-hot-toast'
 import useAuth from '../../hooks/useAuth'
+import { useMutation } from '@tanstack/react-query'
 
 const Login = () => {
-   const { user, setUser, setAccessToken, setIsAuthenticated,signin } = useAuth();
+   const { user, setUser, setAccessToken, setIsAuthenticated, signin } = useAuth();
    const navigate = useNavigate()
    const [isSubmit, setIsSubmit] = useState(false)
    const currentPath = window.location.pathname
@@ -29,18 +30,40 @@ const Login = () => {
 
    }
 
-   const userLogin = async () => {
+   // const userLogin = async () => {
 
-      try {
-         const res = login(userInput)
-         sessionStorage.setItem("token", "value")
-         setIsAuthenticated(true)
-         toast.success('login success')
-         navigate(PageRoutes.HOME)
-      } catch (error) {
-         toast.error('login failed')
+   //    try {
+   //       const res = login(userInput)
+   //       sessionStorage.setItem("token", "value")
+   //       setIsAuthenticated(true)
+   //       toast.success('login success')
+   //       navigate(PageRoutes.HOME)
+   //    } catch (error) {
+   //       toast.error('login failed')
+   //    }
+   // }
+
+   const { isLoading, data, mutate } = useMutation(['login-student'], login, {
+      onSuccess: (res) => {
+         const { message, token, user } = res.data
+         toast.success(message)
+         signin(token, user, () => {
+
+            if (user.roles == "Admin") {
+               navigate(PageRoutes.ADMIN);
+            } else if (user.roles == "Supervisor") {
+               navigate(PageRoutes.SUPERVISOR);
+            } else {
+               navigate(PageRoutes.STUDENT);
+            }
+         })
+      },
+      onError: (error) => {
+         console.log(error)
+         // error?.response?.data?.message  ? toast.error(message) :
+         toast.error("Login failed")
       }
-   }
+   })
 
    const submitHandle = async (e) => {
       e.preventDefault()
@@ -55,29 +78,9 @@ const Login = () => {
             password: userInput.password,
             email: userInput.username
          }
-         try {
-            // console.log('login data', data)
-            const res = await apiClient.post('/user/login', data)
-            const { message, token, user } = res.data
-            toast.success(message)
-            signin(token, user, () => {
 
-               if (user.roles == "Admin") {
-                  navigate(PageRoutes.ADMIN);
-               } else if (user.roles == "Supervisor") {
-                  navigate(PageRoutes.SUPERVISOR);
-               } else {
-                  navigate(PageRoutes.STUDENT_HOME);
-               }
-            })
+         mutate(data)
 
-
-         } catch (error) {
-            console.log(error)
-            // error?.response?.data?.message  ? toast.error(message) :
-            toast.error("Login failed")
-
-         }
       }
    }
 
@@ -127,7 +130,7 @@ const Login = () => {
                            Forget Password?
                         </div>
                      </Link>
-                     <Button label='login' type='submit' className={'bg-green-400 mt-[20px] px-[127px]'} />
+                     <Button label='login' isLoading={isLoading} type='submit' className={'bg-green-400 mt-[20px] px-[127px]'} />
                   </div>
                </div>
             </div>

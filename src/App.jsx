@@ -38,8 +38,8 @@ const App = () => {
 
 
          <Route path='/invite' element={<Invite />} />
-         <Route path={PageRoutes.STUDENT_HOME} element={<StudentLayout />}>
-            <Route path={PageRoutes.STUDENT_HOME} element={<StudentDash />} />
+         <Route path={PageRoutes.STUDENT} element={<StudentLayout />}>
+            <Route path={PageRoutes.STUDENT_DASHBOARD} element={<StudentDash />} />
             <Route path={PageRoutes.STUDENT_PROJECT} element={<Project />}>
                <Route path={PageRoutes.INFO} element={<Info />} />
             </Route>

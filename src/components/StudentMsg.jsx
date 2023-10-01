@@ -1,13 +1,18 @@
 import React from 'react'
 import { AiOutlineSend } from 'react-icons/ai'
+import { ImCross} from 'react-icons/im'
 
-const StudentMsg = ({ userInfo }) => {
+const StudentMsg = ({ userInfo, setHideMsgDiv }) => {
+
+    const hiddenMsgDiv = () =>{
+        setHideMsgDiv(false)
+      }
     return (
         <div>
             <div className='overflow-scroll scrollbar-none text-white rounded-2xl border-zinc-400 border shadow-xl'>
                 <div className='flex space-x-14 shadow-md py-2'>
                     <div className="flex items-center pl-2 space-x-5">
-                        <div className=' h-[30px] w-[30px] rounded-[50%]'>
+                        <div className=' h-[35px] w-[35px] rounded-[50%]'>
                             <img src={userInfo.profile} className='object-cover h-[40px] w-[40px]  ' />
                         </div>
 
@@ -28,14 +33,18 @@ const StudentMsg = ({ userInfo }) => {
                         <div className='flex items-center justify-center h-[28px] w-[30px] rounded-[50%] overflow-hidden text-gray-600 m-[10px] hover:cursor-pointer'>
                             <img src='dots.png' className='object-cover h-[20px] w-[20px]  ' />
                         </div>
+                        <div className='flex items-center justify-center h-[28px] w-[30px] rounded-[50%] overflow-hidden text-gray-600 mr-[10px] hover:cursor-pointer'
+                        onClick={hiddenMsgDiv}>
+                            <ImCross/>
+                        </div>
                     </div>
                 </div>
-                <div className="h-[385px] text-black">
+                <div className="md:h-[500px] text-[20px] text-black">
                     message
                 </div>
                 <form>
                     <div className="flex w-full bg-zinc-300 items-center">
-                        <input type="text" placeholder="text" className="bg-zinc-300 w-full py-2 rounded-[2%] focus:outline-none text-black px-3" />
+                        <input type="text" placeholder="text" className="bg-zinc-300 w-full py-3 text-xl rounded-[2%] focus:outline-none text-black px-3" />
                         <AiOutlineSend size={30} className="text-blue-600 cursor-pointer" />
                     </div>
                 </form>

@@ -3,8 +3,9 @@ import TextArea from '../../components/TextArea'
 import Input from '../../components/Input'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageRoutes } from '../../enum/routes.enum'
-import { apiClient } from '../../api'
+import { apiClient, project_register, team_register } from '../../api'
 import { toast } from 'react-hot-toast'
+import { useMutation } from '@tanstack/react-query'
 
 const Info = () => {
   const [info, setInfo] = useState({
@@ -31,16 +32,12 @@ const Info = () => {
   const [errors, setErrors] = useState({})
   const [isSubmit, setIsSubmit] = useState(false)
 
-
-
-
-  const changeHandle = (e) => {
-    const name = e.target.name
-    const value = e.target.value
-    setInfo({ ...info, [name]: value })
-    console.log(info)
-  }
-
+  // const changeHandle = (e) => {
+  //   const name = e.target.name
+  //   const value = e.target.value
+  //   setInfo({ ...info, [name]: value })
+  //   // console.log(info)
+  // }
 
   const validate = (values) => {
     let error = {}
@@ -50,6 +47,9 @@ const Info = () => {
     }
     if (values.teamName == "") {
       error.teamName = "team name is required!"
+    }
+    if (values.textDescription == '') {
+      error.textDescription = "Description is required!"
     }
 
     return error
@@ -74,36 +74,45 @@ const Info = () => {
         [name]: value
       }
     })
-    console.log(e.target.value)
+    // console.log(e.target.value)
 
 
   }
 
-  async function registerTeam() {
-    try {
-      const res = await apiClient.post('/team/register', team)
-      console.log(res)
-      toast.success('team registered')
-    } catch (error) {
-      console.log(error)
-      toast.error(' team registration failed')
+  // async function registerTeam() {
 
+    const teamRegister= useMutation(['team-register'], team_register, {
+      onSuccess: () => {
+
+        console.log(res)
+        toast.success('team registered')
+      },
+      onError: (error) => {
+        console.log(error)
+        toast.error(' team registration failed')
+
+      }
+    })
+    if (teamRegister.isLoading) {
+      <h1>Loading...</h1>
     }
-  }
 
-  async function registerProject() {
-    try {
-      const res = await apiClient.post('/project/create', project)
-      console.log(res)
-      toast.success(res.data.message)
-      // toast.success('project registered')
-    } catch (error) {
-      console.log(error)
-      toast.error(error.response?.data?.message)
-      // toast.error(' project registration failed')
-
+  // async function registerProject() {
+    const projectRegister = useMutation(['project-register'], project_register, {
+      onSuccess: () => {
+        toast.success(res.data.message)
+      },
+      onError: (error) => {
+        // toast.success('project registered')
+        console.log(error)
+        toast.error(error.response?.data?.message)
+        // toast.error(' project registration failed')
+      }
+    })
+    if (projectRegister.isLoading) {
+      <h1>Loading...</h1>
     }
-  }
+  // }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -112,8 +121,8 @@ const Info = () => {
     setIsSubmit(true)
 
     // console.log(team, project)
-    registerProject();
-    registerTeam();
+    projectRegister.mutate()
+    teamRegister.mutate()
 
   }
 
@@ -123,35 +132,35 @@ const Info = () => {
 
         <form onSubmit={handleSubmit} className=''>
           <div className='flex flex-col items-center justify-center'>
-            <Input 
-              name='name' 
-              autoComplete='off' 
-              value={team.name} 
-              onChange={handleTeamChange} 
-              className='bg-zinc-300 text-black focus:outline-none font-semibold text-[18px] w-[350px]' 
-              type='text' 
-              placeholder='Team Name' 
-              />
+            <Input
+              name='name'
+              autoComplete='off'
+              value={team.name}
+              onChange={handleTeamChange}
+              className='bg-zinc-300 text-black focus:outline-none font-semibold text-[18px] w-[350px]'
+              type='text'
+              placeholder='Team Name'
+            />
 
-            <Input 
+            <Input
               name='profile'
               onChange={handleTeamChange}
               autoComplete='off'
-               value={team.profile} 
-               className='bg-zinc-300 text-black focus:outline-none font-semibold text-[18px] w-[350px]' 
-               type='file' 
-               placeholder='Team profile' 
-               />
+              value={team.profile}
+              className='bg-zinc-300 text-black focus:outline-none font-semibold text-[18px] w-[350px]'
+              type='file'
+              placeholder='Team profile'
+            />
 
-            <Input 
-                name='name' 
-                autoComplete='off' 
-                value={project.name} 
-                onChange={handleProjectChange} 
-                className='bg-zinc-300 text-black focus:outline-none font-semibold text-[18px] w-[350px]' 
-                type='text' 
-                placeholder='Project Name' 
-                />
+            <Input
+              name='name'
+              autoComplete='off'
+              value={project.name}
+              onChange={handleProjectChange}
+              className='bg-zinc-300 text-black focus:outline-none font-semibold text-[18px] w-[350px]'
+              type='text'
+              placeholder='Project Name'
+            />
 
           </div>
           <div className='px-[55px]' name='description' value={project.description} onChange={handleProjectChange}>

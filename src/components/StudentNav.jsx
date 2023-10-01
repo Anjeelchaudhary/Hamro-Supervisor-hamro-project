@@ -10,7 +10,7 @@ const StudentNav = ({ onClick, ...props }) => {
 
     return <>
 
-        <div className='flex flex-col overflow-hidden bg-slate-800 py-14 px-5'>
+        <div className='flex flex-col overflow-hidden bg-slate-800 py-16 md:h-screen px-9'>
             <NavLink>
                 <div className=' h-[110px] w-[110px] ml-5 rounded-[50%] overflow-hidden'>
                     <img src='hamro.png' className='object-cover' />
@@ -18,9 +18,9 @@ const StudentNav = ({ onClick, ...props }) => {
             </NavLink>
             <div className='text-white p-5 pb-[10px]'>
                 <ul className="flex flex-col">
-                    <NavLink to={PageRoutes.STUDENT_HOME}
+                    <NavLink to={PageRoutes.STUDENT_DASHBOARD}
                         className={({ isActive }) =>
-                            `${isActive ? "" : "text-white"} flex items-center space-x-2 hover:text-blue-600`}>
+                            `${isActive ? "text-blue-600" : "text-white"} flex items-center space-x-2 hover:text-blue-600`}>
                         <div className=" flex text-center cursor-pointer w-full space-x-2">
                             <GoProject size={20} className="mt-7" />
                             <Navbar label='Home' />
@@ -37,8 +37,8 @@ const StudentNav = ({ onClick, ...props }) => {
                     </NavLink>
 
                     <NavLink to={PageRoutes.STUDENT_NOTIFICATION} className={({ isActive }) =>
-                        `${isActive ? "text-blue-600" : "text-white"} flex items-center space-x-2 hover:text-blue-600`}>
-                        <div className=" flex text-center cursor-pointer w-full space-x-2">
+                        `${isActive ? "text-blue-600" : "text-white"} flex items-center space-x-1 hover:text-blue-600`}>
+                        <div className=" flex text-center cursor-pointer w-full space-x-1">
                             <MdOutlineNotificationsNone size={25} className="mt-7" />
                             <Navbar label='Notification' />
                         </div>
