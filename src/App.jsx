@@ -20,6 +20,8 @@ import Admin from './pages/admin/admin'
 import Setting from './pages/setting/Setting'
 import SupervisorHome from './components/SupervisorHome'
 import SupervisorProfile from './components/SupervisorProfile'
+import TeamForm from './pages/project/TeamForm'
+import ProjectForm from './pages/project/ProjectForm'
 
 
 const App = () => {
@@ -41,6 +43,8 @@ const App = () => {
          <Route path={PageRoutes.STUDENT} element={<StudentLayout />}>
             <Route path={PageRoutes.STUDENT_DASHBOARD} element={<StudentDash />} />
             <Route path={PageRoutes.STUDENT_PROJECT} element={<Project />}>
+            <Route path={PageRoutes.TEAM_FORM} element={<TeamForm />}/>
+            <Route path={PageRoutes.PROJECT_FORM} element={<ProjectForm />}/>
                <Route path={PageRoutes.INFO} element={<Info />} />
             </Route>
             <Route path={PageRoutes.STUDENT_NOTIFICATION} element={<Notification />} />

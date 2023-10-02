@@ -12,4 +12,6 @@ export enum PageRoutes {
     INFO = 'info',
     STUDENT_SETTING = 'setting',
     SUPERVISOR_PROFILE = 'supervisor_profile',
+    TEAM_FORM = 'team_form',
+    PROJECT_FORM = 'project_form',
 }

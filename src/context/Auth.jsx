@@ -17,7 +17,7 @@ const AuthProvider = ({ children }) => {
 
     const getProject = useQuery(['get-project'], get_project, {
         onSuccess: response => {
-            console.log('===res===', response.data)
+            // console.log('===res===', response.data)
             const { team, project } = response.data
 
             console.log('mem', team.members)

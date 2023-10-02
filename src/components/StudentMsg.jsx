@@ -2,13 +2,13 @@ import React from 'react'
 import { AiOutlineSend } from 'react-icons/ai'
 import { ImCross} from 'react-icons/im'
 
-const StudentMsg = ({ userInfo, setHideMsgDiv }) => {
+const StudentMsg = ({ userInfo, setHideMsgDiv, hideMsgDiv }) => {
 
     const hiddenMsgDiv = () =>{
-        setHideMsgDiv(false)
+        setHideMsgDiv(true)
       }
     return (
-        <div>
+        <div className={`${hideMsgDiv ? "hidden" : "visible"}`}>
             <div className='overflow-scroll scrollbar-none text-white rounded-2xl border-zinc-400 border shadow-xl'>
                 <div className='flex space-x-14 shadow-md py-2'>
                     <div className="flex items-center pl-2 space-x-5">

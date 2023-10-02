@@ -5,6 +5,7 @@ import InviteMember from "./InviteMember"
 import Member from "./Member"
 import { useEffect, useState } from "react"
 import StudentMsg from "./StudentMsg"
+import FriendsActive from "./FriendsActive"
 
 const StudentDash = ({ onChange, ...props }) => {
   const { user, isAuthenticated, team, member } = useAuth()
@@ -24,8 +25,9 @@ const StudentDash = ({ onChange, ...props }) => {
 
   return <>
 
-    <div className={`${hideMsgDiv ? "hidden" : "visible"} flex h-screen p-3 space-x-2`}>
-      <StudentMsg userInfo={userInfo}/>
+    <div className= "flex h-screen p-3 space-x-2">
+      <FriendsActive/>
+      {/* <StudentMsg userInfo={userInfo} setHideMsgDiv={setHideMsgDiv} hideMsgDiv={hideMsgDiv}/> */}
       <div>
         <div className='rounded-xl border-zinc-400 border shadow-xl p-[45px] text-blue-700'>
           <h2 className='font-bold'>Team</h2>

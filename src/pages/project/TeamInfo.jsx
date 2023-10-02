@@ -16,6 +16,7 @@ const TeamInfo = ({ team }) => {
                 <h2>TeamInfo</h2>
                 <h3>{team?.name}</h3>
                 <h3>{team?.description}</h3>
+                <h3>{team?.supervisor.name}</h3>
 
             </div>
         </div>
