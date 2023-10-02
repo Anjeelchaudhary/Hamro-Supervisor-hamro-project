@@ -24,7 +24,7 @@ const Project = () => {
       {/* <Outlet/> */}
 
       <div className="flex space-x-16 pr-5">
-        <div className="w-1/2 items-center flex justify-center shadow-2xl m-5 md:h-[530px] rounded-2xl">
+        <div className="md:w-1/2 items-center flex justify-center shadow-2xl m-5 md:h-[530px] rounded-2xl">
           <Link to={PageRoutes.TEAM_FORM}>
             {
               !team &&
@@ -34,7 +34,7 @@ const Project = () => {
 
         </div>
 
-        <div className="w-1/2 items-center flex justify-center shadow-2xl m-5 md:h-[530px] rounded-2xl">
+        <div className="md:w-1/2 items-center flex justify-center shadow-2xl m-5 md:h-[530px] rounded-2xl">
           <Link to={PageRoutes.PROJECT_FORM}>
             {
               !project &&

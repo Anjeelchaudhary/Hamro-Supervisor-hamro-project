@@ -62,7 +62,7 @@ const AddTime = ({ value, className, item, setSchedule, schedule, placeholder, .
         disabled={isSet}
         name='fullDate'  {...props}
         value={item.date}
-        className={`${className} text-black w-[130px] py-1 pl-[11px] rounded-[10px]`}
+        className={`${className} text-black md:w-[130px] py-1 pl-[11px] rounded-[10px]`}
         onChange={() => changeHandle()} />
       <div>
 

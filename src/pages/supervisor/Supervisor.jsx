@@ -31,13 +31,13 @@ const Supervisor = () => {
   }
 
   return <>
-    <section className=' w-auto overflow-hidden pb-[75px] h-[99vh] bg-white'>
+    <section className=' md:w-auto overflow-hidden pb-[75px] md:h-[99vh] bg-white'>
 
       <div className='flex'>
         <div>
           <SupervisorNav onClick={handleLogOut} />
         </div>
-        <div className='w-full'>
+        <div className='md:w-full'>
           <StudentProfile />
           <div className=''>
             {/* <StudentDash/> */}

@@ -61,28 +61,28 @@ const SupervisorHome = () => {
       <div className='overflow-scroll scrollbar-none text-white rounded-2xl border-zinc-400 border shadow-xl'>
         <div className='flex space-x-28 shadow-md'>
           <div className="flex items-center pl-5 ">
-            <div className=' h-[30px] w-[30px] rounded-[50%]'>
-              <img src='/hello' className='object-cover h-[40px] w-[40px]  ' />
+            <div className=' md:h-[30px] md:w-[30px] rounded-[50%]'>
+              <img src='/hello' className='object-cover md:h-[40px] md:w-[40px]  ' />
             </div>
           </div>
           <div className=' flex items-center'>
-            <div className='flex items-center justify-center h-[28px] w-[30px] rounded-[50%] overflow-hidden text-gray-600 m-[10px] hover:cursor-pointer'>
-              <img src='audio.png' className='object-cover h-[20px] w-[20px]  ' />
+            <div className='flex items-center justify-center md:h-[28px] md:w-[30px] rounded-[50%] overflow-hidden text-gray-600 m-[10px] hover:cursor-pointer'>
+              <img src='audio.png' className='object-cover md:h-[20px] md:w-[20px]  ' />
             </div>
             <div className='flex items-center justify-center h-[28px] w-[30px] rounded-[50%] overflow-hidden text-gray-600 m-[10px] hover:cursor-pointer'>
-              <img src='video.png' className='object-cover h-[20px] w-[20px]  ' />
+              <img src='video.png' className='object-cover md:h-[20px] md:w-[20px]  ' />
             </div>
             <div className='flex items-center justify-center h-[28px] w-[30px] rounded-[50%] overflow-hidden text-gray-600 m-[10px] hover:cursor-pointer'>
-              <img src='dots.png' className='object-cover h-[20px] w-[20px]  ' />
+              <img src='dots.png' className='object-cover md:h-[20px] md:w-[20px]  ' />
             </div>
           </div>
         </div>
-        <div className="h-[410px] text-black">
+        <div className="md:h-[410px] text-black">
           message
         </div>
         <form>
-          <div className="flex w-full bg-zinc-300 items-center">
-            <input type="text" placeholder="text" className="bg-zinc-300 w-full py-2 rounded-[2%] focus:outline-none text-black px-3" />
+          <div className="flex md:w-full bg-zinc-300 items-center">
+            <input type="text" placeholder="text" className="bg-zinc-300 md:w-full py-2 rounded-[2%] focus:outline-none text-black px-3" />
             <AiOutlineSend size={30} className="text-blue-600 cursor-pointer" />
           </div>
         </form>

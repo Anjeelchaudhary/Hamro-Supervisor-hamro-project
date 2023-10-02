@@ -120,20 +120,20 @@ const Register = () => {
 
   return (
     <>
-      <section className="w-full h-[100vh] flex justify-center items-center">
+      <section className="md:w-full md:h-[100vh] flex justify-center items-center">
         <img
           src="img.webp"
           alt="/"
-          className="object-fill w-full h-[100vh] absolute -z-10"
+          className="object-fill md:w-full md:h-[100vh] absolute -z-10"
         />
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl h-[550px] w-[350px] bg-blue-800 bg-opacity-20 flex justify-center items-center"
+          className="rounded-2xl md:h-[550px] md:w-[350px] bg-blue-800 bg-opacity-20 flex justify-center items-center"
         >
           <div>
-            <div className="h-[150px] w-[160px] ml-[82px] mt-[-40px]">
-              <div className=" h-[100px] w-[100px] ml-4 rounded-[50%] overflow-hidden">
+            <div className="md:h-[150px] md:w-[160px] ml-[82px] mt-[-40px]">
+              <div className=" md:h-[100px] md:w-[100px] ml-4 rounded-[50%] overflow-hidden">
                 <img src="hamro.png" className="object-cover" />
               </div>
               <h1 className="text-white py-2 font-bold font-sans">
@@ -142,7 +142,7 @@ const Register = () => {
               </h1>
             </div>
             <div>
-              <div className="flex justify-between bg-[#222] rounded-2xl h-[40px]">
+              <div className="flex justify-between bg-[#222] rounded-2xl md:h-[40px]">
                 <Link to={PageRoutes.LOGIN}>
                   <Button
                     className={
@@ -198,7 +198,7 @@ const Register = () => {
                 />
 
                 <div className="mb-[15px]">
-                  <div className="h-[15px] px-5 text-[14px] font-semibold text-white mb-[5px]">
+                  <div className="md:h-[15px] px-5 text-[14px] font-semibold text-white mb-[5px]">
                     select your role
                   </div>
                   <select

@@ -8,13 +8,13 @@ const ForgetPwd = () => {
 
   return <>
   
-  <section className='w-full h-[100vh] flex justify-center items-center'>
-        <img src='img.webp' alt='/' className='object-fill w-full h-[100vh] absolute -z-10'/>
-        <form  className='rounded-2xl h-[480px] w-[350px] bg-blue-800 bg-opacity-20 flex justify-center items-center'>
+  <section className='md:w-full md:h-[100vh] flex justify-center items-center'>
+        <img src='img.webp' alt='/' className='object-fill md:w-full md:h-[100vh] absolute -z-10'/>
+        <form  className='rounded-2xl md:h-[480px] md:w-[350px] bg-blue-800 bg-opacity-20 flex justify-center items-center'>
             
             <div className='z-10'>
-             <div className=' h-[150px] w-[160px] ml-[80px] mt-[-30px]'>
-              <div className=' h-[100px] w-[100px] ml-5 rounded-[50%] overflow-hidden mt-[-135px]'>
+             <div className=' md:h-[150px] md:w-[160px] ml-[80px] mt-[-30px]'>
+              <div className=' md:h-[100px] md:w-[100px] ml-5 rounded-[50%] overflow-hidden mt-[-135px]'>
               <img src='hamro.png' className='object-cover'/>
               </div>
               <h1 className='text-white py-2 font-bold font-sans'><span className='text-2xl text-green-600'>H</span>amro<span className='text-2xl text-green-600'> S</span>upervisor</h1>

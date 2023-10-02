@@ -22,8 +22,8 @@ const InviteMember = () => {
   }
   return (
     <>    <div className='flex mt-8 items-center'>
-      <div className='h-[30px] w-[30px] flex items-center justify-center rounded-[50%] bg-[#4863A0] hover:cursor-pointer'>
-        <div className=' h-[20px] w-[20px] rounded-[50%] overflow-hidden text-white'>
+      <div className='md:h-[30px] md:w-[30px] flex items-center justify-center rounded-[50%] bg-[#4863A0] hover:cursor-pointer'>
+        <div className=' md:h-[20px] md:w-[20px] rounded-[50%] overflow-hidden text-white'>
           <img src='plus1.png' className='object-cover' />
         </div>
       </div>

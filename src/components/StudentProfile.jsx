@@ -29,8 +29,8 @@ const StudentProfile = () => {
 
     <div className='flex justify-between py-3 items-center text-green-800 shadow-lg'>
       <div className='pl-[5%] flex'>
-        <div className='bg-[#222] h-[40px] w-[40px] rounded-[50%] overflow-hidden'>
-          <img src='users.png' alt="/" className='object-cover h-[40px] w-[40px]  ' />
+        <div className='bg-[#222] md:h-[40px] md:w-[40px] rounded-[50%] overflow-hidden'>
+          <img src='users.png' alt="/" className='object-cover md:h-[40px] md:w-[40px]  ' />
         </div>
         <div className='pl-4'>
           <h3 className='font-bold'>{project?.name == undefined ? "No Project!" : project?.name} </h3>

@@ -11,7 +11,7 @@ const TextArea = ({className,...props}) => {
   <div className='relative mb-3 border border-neutral-500  rounded-[10px] text-black' data-te-input-wrapper-init>
   <textarea
   {...props}
-    className="peer block min-h-[auto] h-[200px] w-full  border-0 bg-transparent px-7 py-[0.32rem] leading-[1.6] outline-none transition-all duration-200 ease-linear focus:placeholder:opacity-100 data-[te-input-state-active]:placeholder:opacity-100 motion-reduce:transition-none [&:not([data-te-input-placeholder-active])]:placeholder:opacity-0"
+    className="peer block min-h-[auto] md:h-[200px] md:w-full  border-0 bg-transparent px-7 py-[0.32rem] leading-[1.6] outline-none transition-all duration-200 ease-linear focus:placeholder:opacity-100 data-[te-input-state-active]:placeholder:opacity-100 motion-reduce:transition-none [&:not([data-te-input-placeholder-active])]:placeholder:opacity-0"
     id="exampleFormControlTextarea1"
     rows="3"
     placeholder="Your message"></textarea>

@@ -101,20 +101,20 @@ const Login = () => {
 
    return <>
 
-      <section className='w-full h-[100vh] mx-auto flex justify-center items-center'>
-         <img src='img.webp' alt='/' className='object-fill w-full h-[100vh] absolute -z-10' />
+      <section className='md:w-full md:h-[100vh] mx-auto flex justify-center items-center'>
+         <img src='img.webp' alt='/' className='object-fill md:w-full md:h-[100vh] absolute-z-10' />
 
-         <form onSubmit={submitHandle} className='rounded-2xl h-[550px] w-[350px] bg-blue-800 bg-opacity-30 flex justify-center items-center '>
+         <form onSubmit={submitHandle} className='rounded-2xl md:h-[550px] md:w-[350px] bg-blue-800 bg-opacity-30 flex justify-center items-center '>
 
             <div className='z-10 px-auto'>
-               <div className='h-[150px] w-[160px] ml-[81px] mt-[-124px]'>
-                  <div className=' h-[100px] w-[100px] ml-4 rounded-[50%] overflow-hidden'>
+               <div className='md:h-[150px] md:w-[160px] ml-[81px] mt-[-124px]'>
+                  <div className=' md:h-[100px] md:w-[100px] ml-4 rounded-[50%] overflow-hidden'>
                      <img src='hamro.png' className='object-cover' />
                   </div>
                   <h1 className='text-white py-2 font-bold font-sans'><span className='text-2xl text-green-600'>H</span>amro<span className='text-2xl text-green-600'> S</span>upervisor</h1>
                </div>
                <div>
-                  <div className='flex justify-between bg-[#222] rounded-2xl h-[40px]'>
+                  <div className='flex justify-between bg-[#222] rounded-2xl md:h-[40px]'>
                      <Link to={PageRoutes.LOGIN}>
                         <Button className={currentPath == '/' ? 'bg-green-400 text-black px-[30px]' : 'text-white px-[30px]'} label='LogIn' />
                      </Link>

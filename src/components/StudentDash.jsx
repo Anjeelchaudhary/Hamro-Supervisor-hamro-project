@@ -25,7 +25,7 @@ const StudentDash = ({ onChange, ...props }) => {
 
   return <>
 
-    <div className= "flex h-screen p-3 space-x-2">
+    <div className= "flex md:h-screen p-3 space-x-2">
       <FriendsActive/>
       {/* <StudentMsg userInfo={userInfo} setHideMsgDiv={setHideMsgDiv} hideMsgDiv={hideMsgDiv}/> */}
       <div>
@@ -49,8 +49,8 @@ const StudentDash = ({ onChange, ...props }) => {
         <div className='rounded-xl p-[45px] border-zinc-400 border shadow-xl mt-3'>
           <div className='flex pt-[15px] justify-between'>
             <div className="flex">
-              <div className='bg-[#222] h-[30px] w-[30px] rounded-[50%] overflow-hidden items-center mt-3'>
-                <img src='users.png' className='object-cover h-[40px] w-[40px]  ' />
+              <div className='bg-[#222] md:h-[30px] md:w-[30px] rounded-[50%] overflow-hidden items-center mt-3'>
+                <img src='users.png' className='object-cover md:h-[40px] md:w-[40px]  ' />
               </div>
               <div className='pl-4'>
                 <h3 className='text-green-800 text-[17px] font-semibold'>Name</h3>

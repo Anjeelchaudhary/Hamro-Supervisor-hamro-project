@@ -15,14 +15,14 @@ const ProjectForm = () => {
     }
 
     return (
-        <div className=' z-40 w-full'>
+        <div className=' md:z-40 md:w-full'>
             <div className='overflow-scroll scrollbar-none text-white items-center'>
                 <div className=' flex flex-col items-center justify-center '>
                     {/* <h2>Add Project</h2> */}
 
                     <div className=''>
-                        <div className=' h-[40px] w-[40px] rounded-[50%] overflow-hidden cursor-pointer'>
-                            <img src='users.png' className='object-cover h-[40px] w-[40px]  ' />
+                        <div className=' md:h-[40px] md:w-[40px] rounded-[50%] overflow-hidden cursor-pointer'>
+                            <img src='users.png' className='object-cover md:h-[40px] md:w-[40px]  ' />
                         </div>
                     </div>
 
@@ -35,7 +35,7 @@ const ProjectForm = () => {
                             type='text' 
                             name='projectName' 
                             value={addInfo.projectName} 
-                            className='rounded-[5px] text-black ml-2 py-2 px-3 w-[300px] bg-zinc-300 focus:outline-none' 
+                            className='rounded-[5px] text-black ml-2 py-2 px-3 md:w-[300px] bg-zinc-300 focus:outline-none' 
                             onChange={changeInfo}
                             />
                     </div>
@@ -47,7 +47,7 @@ const ProjectForm = () => {
                         type='text'
                         name='projectDescription' 
                         value={addInfo.projectDescription} 
-                        className=' py-[100px] text-black w-full border-2 rounded-xl shadow-md focus:outline-none'
+                        className=' py-[100px] text-black md:w-full border-2 rounded-xl shadow-md focus:outline-none'
                         onChange={changeInfo}
                         />
                 </div>

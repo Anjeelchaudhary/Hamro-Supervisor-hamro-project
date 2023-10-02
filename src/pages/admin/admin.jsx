@@ -35,19 +35,19 @@ const Admin = () => {
     };
 
     return <>
-        <section className='h-[100vh] w-auto bg-white pt-4'>
-            <div className='text-white p-2 pl-9 rounded-[50px] text-[18px] font-semibold flex justify-between bg-zinc-700 mx-20'>
+        <section className='md:h-[100vh] md:w-auto bg-white pt-4'>
+            <div className='text-white p-2 pl-9 rounded-[50px] md:text-[18px] font-semibold flex justify-between bg-zinc-700 mx-20'>
                 <div className=' h-[80px] w-[80px] ml-10 rounded-[50%] overflow-hidden'>
                     <img src='hamro.png' className='object-cover' />
                 </div>
-                <div className='flex ml-[-20px]'>
+                <div className='flex md:ml-[-20px]'>
                 </div>
-                <div className='text-blue-500 cursor-pointer mr-[100px] mt-3 mb-4 flex justify-center items-center' onClick={handleLogOut}>Logout</div>
+                <div className='text-blue-500 cursor-pointer md:mr-[100px] mt-3 mb-4 flex justify-center items-center' onClick={handleLogOut}>Logout</div>
             </div>
 
             <div className='bg-zinc-700 mt-3 text-white mx-20'>
                 <div className="rounded-sm mt-2">
-                    <table className="w-full color-black text-white">
+                    <table className="md:w-full color-black text-white">
                         <thead className="bg-gray-900 border-gray-900">
                             <tr className="">
                                 <th className="p-3 text-sm font-semibold tracking-wide text-left">Serial Number</th>

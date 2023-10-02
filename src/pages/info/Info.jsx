@@ -137,7 +137,7 @@ const Info = () => {
               autoComplete='off'
               value={team.name}
               onChange={handleTeamChange}
-              className='bg-zinc-300 text-black focus:outline-none font-semibold text-[18px] w-[350px]'
+              className='bg-zinc-300 text-black focus:outline-none font-semibold md:text-[18px] md:w-[350px]'
               type='text'
               placeholder='Team Name'
             />
@@ -147,7 +147,7 @@ const Info = () => {
               onChange={handleTeamChange}
               autoComplete='off'
               value={team.profile}
-              className='bg-zinc-300 text-black focus:outline-none font-semibold text-[18px] w-[350px]'
+              className='bg-zinc-300 text-black focus:outline-none font-semibold md:text-[18px] md:w-[350px]'
               type='file'
               placeholder='Team profile'
             />
@@ -157,13 +157,13 @@ const Info = () => {
               autoComplete='off'
               value={project.name}
               onChange={handleProjectChange}
-              className='bg-zinc-300 text-black focus:outline-none font-semibold text-[18px] w-[350px]'
+              className='bg-zinc-300 text-black focus:outline-none font-semibold md:text-[18px] md:w-[350px]'
               type='text'
               placeholder='Project Name'
             />
 
           </div>
-          <div className='px-[55px]' name='description' value={project.description} onChange={handleProjectChange}>
+          <div className='md:px-[55px]' name='description' value={project.description} onChange={handleProjectChange}>
             <TextArea className='w-full text-black' cols='2' rows='2' />
           </div>
 
@@ -173,7 +173,7 @@ const Info = () => {
               type="submit"
               data-te-ripple-init
               data-te-ripple-color="light"
-              class="inline-block rounded bg-[#3B71CA] px-[70px] mb-20 text-xs py-2 font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_#3b71ca] transition duration-150 ease-in-out hover:bg-primary-600 hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:bg-primary-600 focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:outline-none focus:ring-0 active:bg-primary-700 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]">
+              class="inline-block rounded bg-[#3B71CA] md:px-[70px] mb-20 text-xs py-2 font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_#3b71ca] transition duration-150 ease-in-out hover:bg-primary-600 hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:bg-primary-600 focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:outline-none focus:ring-0 active:bg-primary-700 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]">
               submit
             </button>
             {/* </Link> */}
