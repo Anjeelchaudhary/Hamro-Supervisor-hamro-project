@@ -57,7 +57,7 @@ const SupervisorHome = () => {
   }
 
   return (
-    <div className='flex pl-3 py-2 h-screen'>
+    <div className='flex pl-3 py-2 md:h-screen'>
       <div className='overflow-scroll scrollbar-none text-white rounded-2xl border-zinc-400 border shadow-xl'>
         <div className='flex space-x-28 shadow-md'>
           <div className="flex items-center pl-5 ">
@@ -87,8 +87,8 @@ const SupervisorHome = () => {
           </div>
         </form>
       </div>
-      <div className='pl-3'>
-        <div className='bg-slate-800 rounded-3xl text-white py-3'>
+      <div className='md:pl-3'>
+        <div className='bg-slate-800 md:rounded-3xl text-white md:py-3'>
           <Calendar onChange={handleDateChange} value={isTime.selectTime} className='cursor-pointer px-16 rounded-2xl' />
         </div>
 
@@ -96,7 +96,7 @@ const SupervisorHome = () => {
           <div className=' rounded-xl'>
             {
               schedule.map((item) => (
-                <div key={item.id} className='bg-slate-800 pl-1 mt-3 py-3 rounded-xl'>
+                <div key={item.id} className='bg-slate-800 md:pl-1 md:mt-3 md:py-4 rounded-xl'>
                   <AddTime setSchedule={setSchedule} item={item} schedule={schedule} value={isTime} placeholder='day/month/year' />
                 </div>
               ))
