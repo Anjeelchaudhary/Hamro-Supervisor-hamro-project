@@ -1,48 +1,37 @@
-import { useEffect, useState } from "react"
-import useAuth from "../hooks/useAuth"
-import { apiClient } from "../api"
+import React from 'react'
+import { FiLogOut } from 'react-icons/fi'
+import useAuth from '../hooks/useAuth'
 
+const StudentProfile = ({ onLogout }) => {
+  const { user, team, project } = useAuth()
+  const currentProject = Array.isArray(project) ? project[0] : project
+  const initial = (user?.name || 'S').trim().charAt(0).toUpperCase()
 
-
-const StudentProfile = () => {
-  // const {project,team} = useAuth()
-  const [team, setTeam] = useState({})
-  const [project, setProject] = useState({})
-  async function getTeam() {
-    try {
-      const res = await apiClient.get('/user/getTeam')
-      console.log(res.data)
-      setTeam(res.data.team)
-      setProject(res.data.project[0])
-
-    } catch (error) {
-      console.log(error)
-
-    }
-  }
-  useEffect(() => {
-    getTeam()
-
-    // console.log('gettin team')
-  }, [])
-  return <>
-
-    <div className='flex justify-between py-3 items-center text-green-800 shadow-lg'>
-      <div className='pl-[5%] flex'>
-        <div className='bg-[#222] md:h-[40px] md:w-[40px] rounded-[50%] overflow-hidden'>
-          <img src='users.png' alt="/" className='object-cover md:h-[40px] md:w-[40px]  ' />
-        </div>
-        <div className='pl-4'>
-          <h3 className='font-bold'>{project?.name == undefined ? "No Project!" : project?.name} </h3>
-          <p className='text-[#7b7b7b] text-[13px]'>{team?.name == undefined ? "No team!" : team?.name}</p>
-        </div>
+  return (
+    <header className="hidden items-center justify-between border-b border-slate-200 bg-white px-8 py-4 md:flex">
+      <div className="min-w-0">
+        <p className="truncate text-sm font-semibold text-slate-800">{currentProject?.name || 'Your workspace'}</p>
+        <p className="mt-0.5 truncate text-xs text-slate-500">{team?.name || 'Join or create a team to get started'}</p>
       </div>
-      <div className='pr-[10%] overflow-hidden'>
-        <h1 className=' py-2 font-sans text-3xl animate-to-up'><span className='text-4xl text-[#4863A0]'>H</span>amro<span className='text-4xl text-[#4863A0]'> S</span>upervisor</h1>
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cyan-100 text-sm font-bold text-cyan-800">
+          {initial}
+        </div>
+        <div className="max-w-56">
+          <p className="truncate text-sm font-semibold text-slate-800">{user?.name || 'Student'}</p>
+          <p className="truncate text-xs text-slate-500">{user?.email}</p>
+        </div>
+        <button
+          type="button"
+          onClick={onLogout}
+          aria-label="Log out"
+          className="ml-2 rounded-lg p-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-700 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+        >
+          <FiLogOut aria-hidden="true" />
+        </button>
       </div>
-    </div>
-
-  </>
+    </header>
+  )
 }
 
 export default StudentProfile

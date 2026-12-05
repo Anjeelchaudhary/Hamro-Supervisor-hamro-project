@@ -1,5 +1,6 @@
 import axios from "axios"
-const baseURL = 'https://hamro-supervisor-backend.onrender.com'
+const baseURL = import.meta.env.VITE_API_BASE_URL || 'https://hamro-supervisor-backend.onrender.com'
+const AUTH_REQUEST_TIMEOUT_MS = 90000
 const authToken = sessionStorage.getItem('token') || localStorage.getItem("token")
 
 let headers = {
@@ -16,13 +17,26 @@ export const apiClient = axios.create({
 })
 
 export const register = async (data) => {
-    const response = await apiClient.post('/register', data)
+    const response = await apiClient.post('/register', data, { timeout: AUTH_REQUEST_TIMEOUT_MS })
     return response
 }
 
 export const login = async (data) => {
-    const response = await apiClient.post('/user/login', data)
+    const response = await apiClient.post('/user/login', data, { timeout: AUTH_REQUEST_TIMEOUT_MS })
     return response
+}
+
+export const getAuthErrorMessage = (error, fallback) => {
+    if (error?.code === 'ECONNABORTED' || error?.code === 'ETIMEDOUT') {
+        return 'The request timed out. Please check your connection and try again.'
+    }
+    if (error?.response?.data?.message) {
+        return error.response.data.message
+    }
+    if (error?.request) {
+        return 'Unable to reach the server. Please check your connection and try again.'
+    }
+    return fallback
 }
 
 export const roll = async (data) => {
@@ -54,8 +68,6 @@ export const get_team = async () => {
     const response = await apiClient.get('/student/getSchedule')
     return response
 }
-
-
 
 
 

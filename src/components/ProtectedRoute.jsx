@@ -1,23 +1,24 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import useAuth from '../hooks/useAuth'
-import { useNavigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { PageRoutes } from '../enum/routes.enum'
 
-const ProtectedRoute = ({ children }) => {
-    const { isAuthenticated } = useAuth()
-    const navigate = useNavigate()
-    useEffect(()=>{
-        console.log("authenticated",isAuthenticated)
-        if(!isAuthenticated){
-            return navigate(PageRoutes.LOGIN,{ replace:true })
-        }
-    },[isAuthenticated])
-    
-    if(isAuthenticated){
-        return <>{ children }</> 
+const ProtectedRoute = ({ children, allowedRoles }) => {
+    const { isAuthenticated, user } = useAuth()
+    if (!isAuthenticated) {
+        return <Navigate to={PageRoutes.LOGIN} replace />
     }
-  return null
-
+    if (allowedRoles && !allowedRoles.includes(user.roles)) {
+        const home = user.roles === 'Admin'
+            ? PageRoutes.ADMIN
+            : user.roles === 'Supervisor'
+                ? PageRoutes.SUPERVISOR
+                : user.roles === 'Student'
+                    ? PageRoutes.HOME
+                    : PageRoutes.LOGIN
+        return <Navigate to={home} replace />
+    }
+    return children
 }
 
 export default ProtectedRoute

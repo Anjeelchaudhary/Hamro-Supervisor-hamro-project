@@ -1,13 +1,4 @@
-import React, { useEffect, useState } from 'react'
-import { Link, useNavigate, } from 'react-router-dom'
-import Navbar from '../../components/Navbar'
-import Calendar from 'react-calendar'
-import { formatDate } from 'react-calendar/dist/cjs/shared/dateFormatter'
-import 'react-calendar/dist/Calendar.css';
-import moment from 'moment'
-import AddTime from '../../components/AddTime'
-
-import { PageRoutes } from '../../enum/routes.enum'
+import React from 'react'
 const Supervisor = () => {
 
   

@@ -3,7 +3,6 @@ import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { PageRoutes } from './enum/routes.enum'
 import Login from './pages/login/Login'
-import Layout from './components/Layout'
 import ForgetPwd from './pages/forgetPwd/ForgetPwd'
 import Register from './pages/register/Register'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -32,15 +31,15 @@ const App = () => {
          <Route path={PageRoutes.LOGIN} element={<Login />} />
          <Route path={PageRoutes.FORGET} element={<ForgetPwd />} />
          <Route path={PageRoutes.REGISTER} element={<Register />} />
-         <Route path="" element={<Layout />} />
-         <Route path={PageRoutes.SUPERVISOR} element={<Supervisor />} >
-            <Route path={PageRoutes.SUPERVISOR} element={<SupervisorHome />} />
+         <Route path={PageRoutes.SUPERVISOR} element={<ProtectedRoute allowedRoles={['Supervisor']}><Supervisor /></ProtectedRoute>}>
+            <Route index element={<SupervisorHome />} />
          </Route>
-         <Route path={PageRoutes.ADMIN} element={<Admin />} />
+         <Route path={PageRoutes.ADMIN} element={<ProtectedRoute allowedRoles={['Admin']}><Admin /></ProtectedRoute>} />
 
 
          <Route path='/invite' element={<Invite />} />
-         <Route path={PageRoutes.STUDENT} element={<StudentLayout />}>
+         <Route path={PageRoutes.STUDENT} element={<ProtectedRoute allowedRoles={['Student', 'Supervisor']}><StudentLayout /></ProtectedRoute>}>
+            <Route index element={<StudentDash />} />
             <Route path={PageRoutes.STUDENT_DASHBOARD} element={<StudentDash />} />
             <Route path={PageRoutes.STUDENT_PROJECT} element={<Project />}>
             <Route path={PageRoutes.TEAM_FORM} element={<TeamForm />}/>

@@ -1,39 +1,80 @@
-import { Link } from 'react-router-dom'
-import Button from '../../components/Button'
-import Input from '../../components/Input'
 import React, { useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { FiArrowLeft, FiMail } from 'react-icons/fi'
+import { toast } from 'react-hot-toast'
+import AuthPage from '../../components/AuthPage'
 import { PageRoutes } from '../../enum/routes.enum'
+import { apiClient } from '../../api'
 
 const ForgetPwd = () => {
+  const [searchParams] = useSearchParams()
+  const resetToken = searchParams.get('token') || ''
+  const resetEmail = searchParams.get('email') || ''
+  const [email, setEmail] = useState(resetEmail)
+  const [password, setPassword] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [message, setMessage] = useState('')
 
-  return <>
-  
-  <section className='md:w-full md:h-[100vh] flex justify-center items-center'>
-        <img src='img.webp' alt='/' className='object-fill md:w-full md:h-[100vh] absolute -z-10'/>
-        <form  className='rounded-2xl md:h-[480px] md:w-[350px] bg-blue-800 bg-opacity-20 flex justify-center items-center'>
-            
-            <div className='z-10'>
-             <div className=' md:h-[150px] md:w-[160px] ml-[80px] mt-[-30px]'>
-              <div className=' md:h-[100px] md:w-[100px] ml-5 rounded-[50%] overflow-hidden mt-[-135px]'>
-              <img src='hamro.png' className='object-cover'/>
-              </div>
-              <h1 className='text-white py-2 font-bold font-sans'><span className='text-2xl text-green-600'>H</span>amro<span className='text-2xl text-green-600'> S</span>upervisor</h1>
-              </div>
-            
-            <div className='mt-[70px]'>
-                <Input type={'text'} placeholder={'username or email'} className={'my-2 ml-2'}/>
-                <Link to={PageRoutes.LOGIN}>
-                <div className='text-white px-20 font-bold font-sans mt-3' >Login to account?</div>
-                </Link>
-                <Link to={PageRoutes.HOME}>
-                    <Button label={'continue'} className={'bg-green-400 px-[100px] mt-[20px] ml-4'}/>
-                </Link>
-            </div>
-             </div>
-        </form>
-    </section>
-  
-  </>
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    if (isSubmitting) return
+    setIsSubmitting(true)
+    setMessage('')
+    try {
+      if (resetToken) {
+        const response = await apiClient.post('/password/reset/confirm', { email: email.trim(), token: resetToken, password })
+        setMessage(response.data.message)
+        toast.success(response.data.message)
+      } else {
+        const response = await apiClient.post('/password/reset/request', { email: email.trim() })
+        setMessage(response.data.message)
+        toast.success(response.data.message)
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Password reset request failed')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <AuthPage title="Password recovery" description={resetToken ? 'Choose a new password for your account.' : 'Request a secure password reset link.'}>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <label className="block text-sm font-medium text-slate-200">
+          Email address
+          <input
+            type="email"
+            required
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-slate-600 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-300"
+          />
+        </label>
+        {resetToken && (
+          <label className="block text-sm font-medium text-slate-200">
+            New password
+            <input
+              type="password"
+              required
+              minLength={8}
+              autoComplete="new-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              className="mt-1.5 w-full rounded-xl border border-slate-600 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-300"
+            />
+          </label>
+        )}
+        {message && <p className="rounded-xl border border-emerald-700/50 bg-emerald-950/40 p-3 text-sm text-emerald-100">{message}</p>}
+        <button type="submit" disabled={isSubmitting} className="w-full rounded-xl bg-cyan-300 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-200 disabled:opacity-60">
+          {isSubmitting ? 'Please wait…' : resetToken ? 'Reset password' : 'Send reset link'}
+        </button>
+      </form>
+      <Link to={PageRoutes.LOGIN} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-600 px-4 py-3 text-sm font-bold text-slate-200 hover:bg-slate-800">
+        <FiArrowLeft aria-hidden="true" /> Back to sign in
+      </Link>
+    </AuthPage>
+  )
 }
 
 export default ForgetPwd

@@ -1,53 +1,28 @@
 import React from 'react'
-import Studentprofile from './StudentProfile'
-import StudentNav from './StudentNav'
-import StudentDash from './StudentDash'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { PageRoutes } from '../enum/routes.enum'
 import useAuth from '../hooks/useAuth'
+import StudentNav from './StudentNav'
+import StudentProfile from './StudentProfile'
 
 const StudentLayout = () => {
-
-  const { setUser, setIsAuthenticated, setAccessToken, user } = useAuth()
+  const { signout } = useAuth()
   const navigate = useNavigate()
-  const handleLogOut = async () => {
-    // console.log("clear")
-    sessionStorage.removeItem('token')
-    localStorage.removeItem('token')
-    sessionStorage.clear()
-    localStorage.clear()
-    setUser({
-      username: '',
-      email: '',
-      role: '',
-      id: ''
 
-    })
-    console.log('user', user)
-    setIsAuthenticated(false)
-    setAccessToken(null)
+  const handleLogOut = () => {
+    signout()
     navigate(PageRoutes.LOGIN)
-
   }
 
-  return <>
-    <section className=' md:w-auto overflow-hidden pb-[75px] md:h-[99vh] bg-white'>
-
-      <div className='flex'>
-        <div>
-          <StudentNav onClick={handleLogOut} />
-        </div>
-        <div className='md:w-full'>
-          <Studentprofile />
-          <div className=''>
-            {/* <StudentDash/> */}
-            <Outlet />
-          </div>
-        </div>
+  return (
+    <div className="min-h-screen bg-slate-50 md:flex">
+      <StudentNav onClick={handleLogOut} />
+      <div className="min-w-0 flex-1">
+        <StudentProfile onLogout={handleLogOut} />
+        <Outlet />
       </div>
-    </section>
-
-  </>
+    </div>
+  )
 }
 
 export default StudentLayout
